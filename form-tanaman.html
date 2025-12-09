@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Data Tanaman - Dashboard Tani</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Dashboard Informasi Pertanian</h1>
+        <p>Input Data Penanaman dan Pemeliharaan Lahan</p>
+    </header>
+
+    <main>
+        <section id="input-form">
+            <h2>Data Penanaman</h2>
+            <form id="tanamanForm">
+                <div class="form-group">
+                    <label for="jenis">Jenis Tanaman:</label>
+                    <input type="text" id="jenis" name="jenis" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Tanam:</label>
+                    <input type="date" id="tanggal" name="tanggal" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lokasi">Lokasi Lahan (Blok):</label>
+                    <select id="lokasi" name="lokasi">
+                        <option value="A">Blok A</option>
+                        <option value="B">Blok B</option>
+                        <option value="C">Blok C</option>
+                    </select>
+                </div>
+
+                <button type="submit">Simpan Data</button>
+            </form>
+        </section>
+
+        <section id="data-display">
+            <h2>Data Tersimpan</h2>
+            <ul id="daftarTanaman">
+                </ul>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 Kelompok Mobile Programming Pertanian
+    </footer>
+
+    <script>
+        document.getElementById('tanamanForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const jenis = document.getElementById('jenis').value;
+            const tanggal = document.getElementById('tanggal').value;
+            const lokasi = document.getElementById('lokasi').value;
+
+            // Logika sederhana: simpan ke LocalStorage dan tampilkan
+            const dataBaru = { jenis, tanggal, lokasi };
+            
+            // Ambil data lama atau buat array kosong
+            let dataTanaman = JSON.parse(localStorage.getItem('dataTanaman')) || [];
+            dataTanaman.push(dataBaru);
+            localStorage.setItem('dataTanaman', JSON.stringify(dataTanaman));
+
+            alert(Data Tanaman ${jenis} berhasil disimpan!);
+            tampilkanData();
+            this.reset();
+        });
+
+        function tampilkanData() {
+            const daftar = document.getElementById('daftarTanaman');
+            daftar.innerHTML = ''; 
+            const dataTanaman = JSON.parse(localStorage.getItem('dataTanaman')) || [];
+
+            dataTanaman.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    *#${index + 1}* (${item.lokasi}) - *${item.jenis}* <br> Ditancapkan: ${item.tanggal}
+                `;
+                daftar.appendChild(li);
+            });
+        }
+
+        // Tampilkan data saat halaman dimuat
+        tampilkanData();
+    </script>
+</body>
+</html>
